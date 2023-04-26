@@ -159,7 +159,7 @@ void changeLights(){
 }
 ````
 ### April 26, 2023 - Update
-
+![](https://cdn.discordapp.com/attachments/516798850443247626/1100794878188867635/IMG_3710.jpg)
 ````
 int red = 13;
 int yellow = 4;
@@ -193,8 +193,7 @@ void setup(){
   //pinMode(advancedGreen, OUTPUT);
   digitalWrite(green, HIGH);
   //digitalWrite(advancedGreen, HIGH);
-  setCrossing(255,255,255); // set crossing to white for go ahead
-  tone(buzzer, 1000); 
+  setCrossing(255,0,0); // set crossing to white for go ahead 
 }
 
 void loop(){
@@ -237,7 +236,8 @@ void changeLights(){
   // turn off yellow, then turn red on for 5 seconds
   digitalWrite(yellow, LOW);
   digitalWrite(red, HIGH);
-  setCrossing(255,0,0); //set crossing to red
+  setCrossing(255,255,255); //set crossing to white
+  tone(buzzer, 1000);
   delay(3000);
 
   // red and yellow on for 2 seconds (red is already on though)
@@ -250,13 +250,13 @@ void changeLights(){
   digitalWrite(red, LOW);
   digitalWrite(green, HIGH);
   //digitalWrite(advancedGreen, HIGH);
+  setCrossing(255,0,0); //set crossing to red  
+  noTone(buzzer);              
   setColor(0, 255, 0); // Green Color
   delay(3000); // waiting for advanced green
   setColor(255, 255, 0); // Yellow Color
   delay(2000); // signaling advanced green is disapearing
   setColor(0, 0, 0); // advanced green off
-  setCrossing(255,255,255); //set crossing to white
-  tone(buzzer, 1000);
   delay(4000);
 }
 ````
