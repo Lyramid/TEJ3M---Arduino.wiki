@@ -261,3 +261,58 @@ void changeLights(){
 }
 ````
 ### April 28, 2023
+
+![](https://cdn.discordapp.com/attachments/516798850443247626/1101511664270069841/IMG_3711.jpg)
+Code for the 7 segment display
+````
+#include "SevSeg.h"
+SevSeg sevseg; 
+
+void setup(){
+  byte numDigits = 4;
+  byte digitPins[] = {12, 11, 10, 13};
+  byte segmentPins[] = {9, 7, 3, 5, 6, 8, 2, 4};
+//{12, 11, 10, 13} OLD PIN ORDER TOP LEFT clockwise
+  //{13, 10, 11, 12} TEST PIN ORDER D1 - D4
+  bool resistorsOnSegments = false; 
+  bool updateWithDelaysIn = true;
+  byte hardwareConfig = COMMON_CATHODE; 
+  sevseg.begin(hardwareConfig, numDigits, digitPins, segmentPins, resistorsOnSegments);
+  sevseg.setBrightness(90);
+}
+
+void loop(){
+    sevseg.setNumber(10);
+    sevseg.refreshDisplay();
+    
+    /*sevseg.setNumber(9);
+    sevseg.refreshDisplay(); 
+    
+    /*sevseg.setNumber(8);
+    sevseg.refreshDisplay(); 
+    
+    sevseg.setNumber(7);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(6);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(5);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(4);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(3);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(2);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(1);
+    sevseg.refreshDisplay(); 
+    delay(1000);
+    sevseg.setNumber(0);
+    sevseg.refreshDisplay(); */     
+}
+````
