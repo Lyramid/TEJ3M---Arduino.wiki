@@ -316,3 +316,41 @@ void loop(){
     sevseg.refreshDisplay(); */     
 }
 ````
+### May 1, 2023
+
+![](https://cdn.discordapp.com/attachments/516798850443247626/1102600063093571625/IMG_3715.jpg)
+````
+#include "SevSeg.h"
+SevSeg sevseg; //Initiate a seven segment controller object
+long startNumber = 10; //countdown starts with this number
+long endNumber = 0; //countdown ends with this number
+float displayTimeSecs = 1; //how long do you want each number on display to show (in secs)
+float displayTime = (displayTimeSecs * 5000);
+
+void setup() {
+    byte numDigits = 4;  
+    byte digitPins[] = {2, 3, 4, 5};
+    byte segmentPins[] = {6, 7, 8, 9, 10, 11, 12, 13};
+    bool resistorsOnSegments = 0; 
+    // variable above indicates that 4 resistors were placed on the digit pins.
+    // set variable to 1 if you want to use 8 resistors on the segment pins.
+    sevseg.begin(COMMON_CATHODE, numDigits, digitPins, segmentPins, resistorsOnSegments);
+    sevseg.setBrightness(90);
+}
+void loop() {
+  
+  //tone(buzzerPin,buzzerFrequency,buzzerDuration);
+  
+  if (startNumber >= endNumber) {
+    for (long i = 0; i <= displayTime; i++){
+      sevseg.setNumber(startNumber,0);
+      sevseg.refreshDisplay();
+    } 
+  startNumber--;
+  //tone(buzzerPin,buzzerFrequency,buzzerDuration);    
+  }
+  
+sevseg.setNumber(8888,0); //after countdown shows endNumber, show this number.
+sevseg.refreshDisplay();
+}
+````
