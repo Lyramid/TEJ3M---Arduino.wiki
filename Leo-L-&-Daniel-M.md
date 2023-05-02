@@ -354,3 +354,102 @@ sevseg.setNumber(8888,0); //after countdown shows endNumber, show this number.
 sevseg.refreshDisplay();
 }
 ````
+### May 2, 2023
+
+![](https://cdn.discordapp.com/attachments/516798850443247626/1102960764148535386/IMG_3717.jpg)
+
+````
+int red = 13;
+int yellow = 4;
+int green = 8;
+int button = 12;
+int buzzer = 2;
+//int advancedGreen = 7;
+int redPin1 = 9;
+int greenPin1 = 10;
+int bluePin1 = 11;
+
+int redPin2 = 3;
+int greenPin2 = 5;
+int bluePin2 = 6;
+
+void setup(){
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+
+  pinMode(redPin1, OUTPUT);
+  pinMode(greenPin1, OUTPUT);
+  pinMode(bluePin1, OUTPUT);
+
+  pinMode(redPin2, OUTPUT);
+  pinMode(greenPin2, OUTPUT);
+  pinMode(bluePin2, OUTPUT);
+  
+  pinMode(buzzer, OUTPUT); // Set buzzer - pin 9 as an output
+  pinMode(button, INPUT);
+  //pinMode(advancedGreen, OUTPUT);
+  digitalWrite(green, HIGH);
+  //digitalWrite(advancedGreen, HIGH);
+  setCrossing(255,0,0); // set crossing to white for go ahead 
+}
+
+void loop(){
+  if (digitalRead(button) == HIGH){
+    delay(15); // software debounce
+    if (digitalRead(button) == HIGH) {
+  // if the switch is HIGH, ie. pushed down - change the lights!
+      changeLights();
+    }
+  }
+}
+//method or function that will set RGB LED 
+void setColor(int redValue, int greenValue, int blueValue) {
+  analogWrite(redPin1, redValue);
+  analogWrite(greenPin1, greenValue);
+  analogWrite(bluePin1, blueValue);
+}
+//method or function for the pedistrian crossing RGB LED
+void setCrossing(int redValue, int greenValue, int blueValue) {
+  analogWrite(redPin2, redValue);
+  analogWrite(greenPin2, greenValue);
+  analogWrite(bluePin2, blueValue);
+}
+
+void changeLights(){
+  // green off, yellow on for 3 seconds
+  noTone(buzzer);
+  digitalWrite(green, LOW);
+  //digitalWrite(advancedGreen, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(2000);
+
+  // turn off yellow, then turn red on for 5 seconds
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  setCrossing(255,255,255); //set crossing to white
+  tone(buzzer, 1000, 100);
+  delay(1000);
+  tone(buzzer, 1000, 100);  
+  delay(1000);
+  tone(buzzer, 1000, 100);
+  delay(1000);
+  tone(buzzer, 1000, 100);  
+  delay(1000);
+
+  // turn off red and yellow, then turn on green
+  //with advanced green
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, LOW);
+  setColor(0, 255, 0); // Green Color
+  digitalWrite(green, HIGH);
+  setCrossing(255,0,0); //set crossing to red  
+  noTone(buzzer);              
+  setColor(0, 255, 0); // Green Color
+  delay(3000); // waiting for advanced green
+  setColor(255, 255, 0); // Yellow Color
+  delay(2000); // signaling advanced green is disapearing
+  setColor(0, 0, 0); // advanced green off
+  delay(4000);
+}
+````
