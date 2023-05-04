@@ -483,4 +483,69 @@ void loop()
 	// Print a message to the LCD.
 	lcd.print(" Daniel Moradi ");
 }
+
 ````
+// include the library code:
+#include <LiquidCrystal.h>
+
+// Creates an LCD object. Parameters: (rs, enable, d4, d5, d6, d7)
+LiquidCrystal lcd(3, 5, 6, 10, 11, 9);
+
+byte Hand[8] = {
+0b01000,
+0b01110,
+0b11110,
+0b11110,
+0b11111,
+0b11111,
+0b11110,
+0b01110,
+};
+
+byte Man[8] = {
+0b01100,
+0b01100,
+0b00110,
+0b11110,
+0b00110,
+0b01110,
+0b01011,
+0b01001,
+};
+
+void setup() 
+{
+	// set up the LCD's number of columns and rows:
+	lcd.begin(16, 2);
+
+  // create heart character
+	lcd.createChar(0, Hand);
+  // create walking character
+	lcd.createChar(1, Man);
+
+	// Clears the LCD screen
+	lcd.clear();
+}
+
+void loop() 
+{
+	// Print a message to the LCD.
+  lcd.setCursor(4, 0);
+	lcd.print("Leo Lao");
+
+  lcd.setCursor(1, 0);
+	lcd.write(byte(1));
+  lcd.write(byte(0));
+
+  lcd.setCursor(12, 0);
+  lcd.write(byte(0));
+	lcd.write(byte(1));
+
+  // set the cursor to column 0, line 1
+	// (note: line 1 is the second row, since counting begins with 0):
+	lcd.setCursor(0, 1);
+	// Print a message to the LCD.
+	lcd.print(" Daniel Moradi ");
+}
+````
+
