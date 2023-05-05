@@ -554,6 +554,9 @@ void loop()
 }
 ````
 ### May 5, 2023
+
+![](https://cdn.discordapp.com/attachments/516798850443247626/1104055125074514030/IMG_3724.jpg)
+
 ````
 // include the library code:
 #include <LiquidCrystal.h>
@@ -697,6 +700,9 @@ void changeLights(){
 }
 ````
 Integration (Unfinished)
+
+![](https://cdn.discordapp.com/attachments/516798850443247626/1104054965154091048/IMG_3722.jpg)
+
 ````
 // include the library code:
 #include <LiquidCrystal.h>
