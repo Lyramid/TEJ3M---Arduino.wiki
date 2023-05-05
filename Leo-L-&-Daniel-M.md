@@ -696,6 +696,7 @@ void changeLights(){
   lcd.print("  ");
 }
 ````
+Integration (Unfinished)
 ````
 // include the library code:
 #include <LiquidCrystal.h>
