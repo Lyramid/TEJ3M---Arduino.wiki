@@ -553,4 +553,146 @@ void loop()
 	lcd.print(" Daniel Moradi ");
 }
 ````
+### May 5, 2023
+````
+// include the library code:
+#include <LiquidCrystal.h>
 
+// Creates an LCD object. Parameters: (rs, enable, d4, d5, d6, d7)
+LiquidCrystal lcd(3, 5, 6, 10, 11, 9);
+
+byte Hand[8] = {
+0b00000,
+0b01110,
+0b11110,
+0b11110,
+0b11111,
+0b11111,
+0b11110,
+0b01110,
+};
+
+byte Man[8] = {
+0b01100,
+0b01100,
+0b00110,
+0b11110,
+0b00110,
+0b01110,
+0b01011,
+0b01001,
+};
+
+int red = 13;
+int yellow = 4;
+int green = 8;
+int button = 12;
+int buzzer = 2;
+
+void setup(){
+  	// set up the LCD's number of columns and rows:
+	lcd.begin(16, 2);
+
+  // create heart character
+	lcd.createChar(0, Hand);
+  // create walking character
+	lcd.createChar(1, Man);
+
+	// Clears the LCD screen
+	lcd.clear();
+
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  
+  pinMode(buzzer, OUTPUT); 
+  pinMode(button, INPUT);
+
+  //Setting the default state while waiting for the button 
+  //to be pressed
+  digitalWrite(green, HIGH);
+}
+
+void loop(){
+  // Print a message to the LCD.
+  lcd.setCursor(3, 0);
+	lcd.print("Leo Lao");
+
+  lcd.setCursor(0, 0);
+	lcd.write(byte(1));
+  lcd.write(byte(0));
+
+  lcd.setCursor(11, 0);
+  lcd.write(byte(0));
+	lcd.write(byte(1));
+
+  // set the cursor to column 0, line 1
+	// (note: line 1 is the second row, since counting begins with 0):
+	lcd.setCursor(0, 1);
+	// Print a message to the LCD.
+	lcd.print("Daniel Moradi ");
+  if (digitalRead(button) == HIGH){
+    delay(15); // software debounce
+    if (digitalRead(button) == HIGH) {
+  // if the switch is HIGH, ie. pushed down - change the lights!
+      changeLights();
+    }
+  }
+}
+
+
+void changeLights(){
+  // green off, yellow on for 3 seconds
+  noTone(buzzer);
+  digitalWrite(green, LOW);
+  //digitalWrite(advancedGreen, LOW);
+  digitalWrite(yellow, HIGH);
+  delay(2000);
+
+  // turn off yellow, then turn red on for 5 seconds
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  lcd.clear();
+  lcd.setCursor(15, 0);
+	lcd.write(byte(1));
+  //setCrossing(255,255,255); //set crossing to white
+  tone(buzzer, 1000, 100);
+  lcd.setCursor(15, 1);
+	lcd.print("4");
+  delay(1000);
+  tone(buzzer, 1000, 100);
+  lcd.setCursor(15, 1);
+	lcd.print("3");  
+  delay(1000);
+  tone(buzzer, 1000, 100);
+  lcd.setCursor(15, 1);
+	lcd.print("2"); 
+  delay(1000);
+  tone(buzzer, 1000, 100);
+  lcd.setCursor(15, 1);
+	lcd.print("1");   
+  delay(1000);
+  lcd.setCursor(15, 1);
+	lcd.print("0");
+  lcd.setCursor(15, 1);
+  lcd.print(" ");  
+  lcd.setCursor(15, 0);
+	lcd.write(byte(0));
+  delay(500);
+
+
+  // turn off red and yellow, then turn on green
+  //with advanced green
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, LOW);
+  lcd.setCursor(12, 0);//Advanced grteen
+  lcd.print("<-");
+  digitalWrite(green, HIGH);
+  noTone(buzzer);              
+  delay(3000); // waiting for advanced green
+  //setColor(255, 255, 0); // Yellow Color
+  delay(2000); // signaling advanced green is disapearing
+  lcd.setCursor(12, 0);//Advanced grteen
+  lcd.print("  ");
+}
+````
