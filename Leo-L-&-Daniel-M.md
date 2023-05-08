@@ -879,16 +879,16 @@ int button = 12;
 int buzzer = 2;
 
 void setup(){
-  // set up the LCD's number of columns and rows:
-	lcd.begin(16, 2);
+  //set up the LCD's number of columns and rows
+  lcd.begin(16, 2);
 
-  // create heart character
-	lcd.createChar(0, Hand);
-  // create walking character
-	lcd.createChar(1, Man);
+  //Create Hand character
+  lcd.createChar(0, Hand);
+  //Create Walking character
+  lcd.createChar(1, Man);
 
-	// Clears the LCD screen
-	lcd.clear();
+  //Clears the LCD screen
+  lcd.clear();
 
   pinMode(red, OUTPUT);
   pinMode(yellow, OUTPUT);
@@ -904,12 +904,12 @@ void loop(){
   digitalWrite(red, HIGH);
   noTone(buzzer);         //Default no buzzer
   lcd.setCursor(15, 0);
-	lcd.write(byte(0));     //Default no crossing while         
+  lcd.write(byte(0));     //Default no crossing while         
   delay(11000); // waiting for their advanced green
   lcd.setCursor(12, 0);
-	lcd.print("  ");
+  lcd.print("  ");
   lcd.setCursor(15, 0);
-	lcd.write(byte(1));   //Setting crossing to the man
+  lcd.write(byte(1));   //Setting crossing to the man
 
 //Run the crossing screen for 20 seconds while they run green light (15sec) and the yellow light (5sec)  
 //Should be ~20 sec delay total
@@ -922,14 +922,14 @@ void loop(){
       lcd.print(" ");      
       lcd.setCursor(15, 1);
     }
-	  lcd.print(i);
+    lcd.print(i);
     delay(1000);
     tone(buzzer, 600, 100);
   }
 
   noTone(buzzer); 
   lcd.setCursor(15, 0); //Swapping to the hand after crossing is done
-	lcd.write(byte(0));
+  lcd.write(byte(0));
   lcd.setCursor(14, 1); //Clearing the countdown
   lcd.print("  ");  
 
@@ -943,11 +943,11 @@ void changeLights(){
   digitalWrite(yellow, LOW);
   digitalWrite(red, LOW);
   lcd.setCursor(12, 0);//Advanced grteen
-	lcd.print("<-");
+  lcd.print("<-");
   digitalWrite(green, HIGH);             
   delay(11000); // waiting for advanced green
   lcd.setCursor(12, 0);//turning off advanced green with green light still on
-	lcd.print("  ");
+  lcd.print("  ");
 
   //Regular Green with RED crossing (15 count variable timing)
   for(int crosscount =0; crosscount <16; crosscount++){
