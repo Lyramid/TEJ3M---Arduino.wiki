@@ -841,3 +841,118 @@ void changeLights(){
 	lcd.print("  ");
 }
 ````
+### May 8, 2023
+
+````
+// include the library code:
+#include <LiquidCrystal.h>
+
+// Creates an LCD object. Parameters: (rs, enable, d4, d5, d6, d7)
+LiquidCrystal lcd(3, 5, 6, 10, 11, 9);
+
+byte Hand[8] = {
+0b00000,
+0b01110,
+0b11110,
+0b11110,
+0b11111,
+0b11111,
+0b11110,
+0b01110,
+};
+
+byte Man[8] = {
+0b01100,
+0b01100,
+0b00110,
+0b11110,
+0b00110,
+0b01110,
+0b01011,
+0b01001,
+};
+
+int red = 13;
+int yellow = 4;
+int green = 8;
+int button = 12;
+int buzzer = 2;
+
+void setup(){
+  // set up the LCD's number of columns and rows:
+	lcd.begin(16, 2);
+
+  // create heart character
+	lcd.createChar(0, Hand);
+  // create walking character
+	lcd.createChar(1, Man);
+
+	// Clears the LCD screen
+	lcd.clear();
+
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+  
+  pinMode(buzzer, OUTPUT); 
+  pinMode(button, INPUT);
+}
+
+void loop(){
+  digitalWrite(green,LOW); //Setting default states of the LEDs during the beginning
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, HIGH);
+  noTone(buzzer);         //Default no buzzer
+  lcd.setCursor(15, 0);
+	lcd.write(byte(0));     //Default no crossing while         
+  delay(11000); // waiting for their advanced green
+  lcd.setCursor(12, 0);
+	lcd.print("  ");
+  lcd.setCursor(15, 0);
+	lcd.write(byte(1));   //Setting crossing to the man
+
+//Run the crossing screen for 20 seconds while they run green light (15sec) and the yellow light (5sec)  
+//Should be ~20 sec delay total
+  for(int i=20; i>=0;i--){
+    if(i>=10){
+      lcd.setCursor(14, 1);
+    }
+    else{
+      lcd.setCursor(14, 1);
+      lcd.print(" ");      
+      lcd.setCursor(15, 1);
+    }
+	  lcd.print(i);
+    delay(1000);
+    tone(buzzer, 600, 100);
+  }
+
+  noTone(buzzer); 
+  lcd.setCursor(15, 0); //Swapping to the hand after crossing is done
+	lcd.write(byte(0));
+  lcd.setCursor(14, 1); //Clearing the countdown
+  lcd.print("  ");  
+
+  //Running the change lights after the crossing is done
+  changeLights();  
+}
+
+
+void changeLights(){
+  //Advance Green with RED crossing (11000 delay)
+  digitalWrite(yellow, LOW);
+  digitalWrite(red, LOW);
+  lcd.setCursor(12, 0);//Advanced grteen
+	lcd.print("<-");
+  digitalWrite(green, HIGH);             
+  delay(11000); // waiting for advanced green
+  lcd.setCursor(12, 0);//turning off advanced green with green light still on
+	lcd.print("  ");
+
+  //Regular Green with RED crossing (15 count variable timing)
+  for(int crosscount =0; crosscount <16; crosscount++){
+      tone(buzzer, 0, 10);   //USING THEIR loop to keep same timings but
+      delay(1000);                //none of the function
+    }
+}
+````
