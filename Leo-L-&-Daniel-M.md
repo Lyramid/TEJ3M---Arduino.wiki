@@ -59,8 +59,9 @@ void changeLights(){
 }
 ````
 
-### April 25, 2023 - Update
+## April 25, 2023 - Update
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1100425344206524456/IMG_3707.jpg)
+### Code Changes
 ````
 int red = 13;
 int yellow = 4;
