@@ -59,9 +59,9 @@ void changeLights(){
 }
 ````
 
-## April 25, 2023 - Update
+# April 25, 2023 - Update
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1100425344206524456/IMG_3707.jpg)
-### Code Changes
+## Code Changes
 ````
 int red = 13;
 int yellow = 4;
@@ -159,8 +159,9 @@ void changeLights(){
   delay(4000);
 }
 ````
-### April 26, 2023 - Update
+# April 26, 2023 - Update
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1100794878188867635/IMG_3710.jpg)
+## Code Changes
 ````
 int red = 13;
 int yellow = 4;
@@ -261,10 +262,11 @@ void changeLights(){
   delay(4000);
 }
 ````
-### April 28, 2023
+# April 28, 2023
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1101511664270069841/IMG_3711.jpg)
 Code for the 7 segment display
+## Code Changes
 ````
 #include "SevSeg.h"
 SevSeg sevseg; 
@@ -317,9 +319,10 @@ void loop(){
     sevseg.refreshDisplay(); */     
 }
 ````
-### May 1, 2023
+# May 1, 2023
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1102600063093571625/IMG_3715.jpg)
+## Code Changes
 ````
 #include "SevSeg.h"
 SevSeg sevseg; //Initiate a seven segment controller object
@@ -355,10 +358,10 @@ sevseg.setNumber(8888,0); //after countdown shows endNumber, show this number.
 sevseg.refreshDisplay();
 }
 ````
-### May 2, 2023
+# May 2, 2023
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1102960764148535386/IMG_3717.jpg)
-
+## Code Changes
 ````
 int red = 13;
 int yellow = 4;
@@ -454,9 +457,10 @@ void changeLights(){
   delay(4000);
 }
 ````
-### May 3, 2023
+# May 3, 2023
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1103322367628951642/IMG_3720.jpg)
+## Code Changes
 ````
 // include the library code:
 #include <LiquidCrystal.h>
@@ -486,9 +490,9 @@ void loop()
 }
 
 ````
-### May 4, 2023
+# May 4, 2023
 ![IMG_20230504_102109](https://user-images.githubusercontent.com/131680560/236237327-88f2d32c-085d-4197-853e-e4eebc55e747.jpg)
-
+## Code Changes
 ```` 
 
 // include the library code:
@@ -554,10 +558,10 @@ void loop()
 	lcd.print(" Daniel Moradi ");
 }
 ````
-### May 5, 2023
+# May 5, 2023
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1104055125074514030/IMG_3724.jpg)
-
+## Code Changes
 ````
 // include the library code:
 #include <LiquidCrystal.h>
@@ -700,7 +704,7 @@ void changeLights(){
   lcd.print("  ");
 }
 ````
-Integration (Unfinished)
+## Integration (Unfinished)
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1104054965154091048/IMG_3722.jpg)
 
@@ -842,10 +846,10 @@ void changeLights(){
 	lcd.print("  ");
 }
 ````
-## May 8, 2023
+# May 8, 2023
 
 ![](https://cdn.discordapp.com/attachments/516798850443247626/1105124853691990056/IMG_3729.jpg)
-### Current Code
+## Current Code
 ````
 // include the library code:
 #include <LiquidCrystal.h>
